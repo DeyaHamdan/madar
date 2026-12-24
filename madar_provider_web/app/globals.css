@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #00A8A8;
+  --color-primary-light: #00C9C9;
+  --color-primary-dark: #008A8A;
+  --color-navy: #0B1F3B;
+  --color-navy-light: #1A3A5C;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-muted: #64748B;
+  --color-pending: #EAB308;
+  --color-pending-bg: #FEF9C3;
+  --color-approved: #22C55E;
+  --color-approved-bg: #DCFCE7;
+  --color-rejected: #EF4444;
+  --color-rejected-bg: #FEE2E2;
+  --color-inprogress: #A855F7;
+  --color-inprogress-bg: #F3E8FF;
+  --color-completed: #64748B;
+  --color-completed-bg: #F1F5F9;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ─── Toast animation ──────────────────────────────────────────────────────── */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+.toast-enter {
+  animation: toast-in 0.3s ease-out forwards;
+}
+.toast-exit {
+  animation: toast-out 0.25s ease-in forwards;
+}
+
+/* ─── Sidebar link hover ──────────────────────────────────────────────────── */
+.sidebar-link {
+  transition: all 0.2s ease;
+}
+.sidebar-link:hover {
+  background: rgba(0, 168, 168, 0.08);
+}
+.sidebar-link.active {
+  background: rgba(0, 168, 168, 0.12);
+  color: #00A8A8;
+  font-weight: 600;
+}
